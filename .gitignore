@@ -53,3 +53,11 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# SierraV build and runtime artifacts
+/disk/*
+!/disk/.gitkeep
+*.tar
+*.bin
+*.log
+*.pcap
