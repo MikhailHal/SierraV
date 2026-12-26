@@ -4,10 +4,6 @@
 #include "kernel.h"
 #include "common.h"
 
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-typedef uint32_t size_t;
-
 /* declare the use of the linker's symbols */
 extern char __bss[], __bss_end[], __stack_top[];
 
@@ -34,20 +30,6 @@ struct sbiret sbi_call(long arg0, long arg1, long arg2, long arg3, long arg4,
 
 void putchar(char ch) {
     sbi_call(ch, 0, 0, 0, 0, 0, 0, 1 /* Console Putchar */);
-}
-
-/**
- * fill the first n bytes of the specified address with the specified byte value.
- * @param buf the start of the address that is filled with c
- * @param c the byte data to fill the buf
- * @param n the size indicating that you want to fill with c
- * @return the address filled with c
- */
-void *memset(void *buf, char c, size_t n) {
-    uint8_t *p = (uint8_t *)buf;
-    while (n--)
-        *p++ = c;
-    return buf;
 }
 
 void kernel_main(void) {
