@@ -33,9 +33,6 @@ void putchar(char ch) {
 }
 
 void kernel_main(void) {
-    printf("\n\nHello %s\n", "World!");
-    printf("1 + 2 = %d, %x\n", 1 + 2, 0x1234abcd);
-
     for (;;) {
         __asm__ __volatile__("wfi");
     }
